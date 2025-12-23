@@ -1,0 +1,352 @@
+/* D3.js Tree Visualization Styles */
+
+/* SVG Container */
+#treeVisualization svg,
+#stepTreeVisualization svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Tree Links (Connections) */
+.tree-link {
+    fill: none;
+    stroke: #6c757d;
+    stroke-width: 2px;
+    stroke-opacity: 0.6;
+    transition: all 0.3s ease;
+}
+
+.tree-link:hover {
+    stroke: #0d6efd;
+    stroke-width: 3px;
+    stroke-opacity: 1;
+}
+
+/* Tree Nodes */
+.tree-node {
+    cursor: pointer;
+}
+
+/* Node Circles */
+.node-circle {
+    stroke-width: 3px;
+    transition: all 0.3s ease;
+}
+
+/* Internal Nodes (Decision Nodes) */
+.node-circle.internal {
+    fill: #e3f2fd;
+    stroke: #0d6efd;
+}
+
+.node-circle.internal:hover {
+    fill: #bbdefb;
+    stroke: #0056b3;
+    r: 35;
+}
+
+/* Leaf Nodes (Prediction Nodes) */
+.node-circle.leaf {
+    fill: #e8f5e9;
+    stroke: #28a745;
+}
+
+.node-circle.leaf:hover {
+    fill: #c8e6c9;
+    stroke: #1e7e34;
+    r: 35;
+}
+
+/* Current/Active Node (for step-by-step mode) */
+.node-circle.active {
+    fill: #fff3cd;
+    stroke: #ffc107;
+    stroke-width: 4px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        stroke-width: 4px;
+        stroke-opacity: 1;
+    }
+    50% {
+        stroke-width: 6px;
+        stroke-opacity: 0.7;
+    }
+}
+
+/* Node Text Labels */
+.node-text {
+    font-size: 14px;
+    font-weight: 600;
+    fill: #212529;
+    text-anchor: middle;
+    pointer-events: none;
+    user-select: none;
+}
+
+.node-text.attribute {
+    fill: #0d6efd;
+}
+
+.node-text.prediction {
+    fill: #28a745;
+}
+
+/* Node Info Text (Entropy, IG, etc.) */
+.node-info {
+    font-size: 11px;
+    fill: #6c757d;
+    text-anchor: middle;
+    pointer-events: none;
+}
+
+/* Branch Labels */
+.branch-label {
+    font-size: 12px;
+    font-weight: 500;
+    fill: #495057;
+    text-anchor: middle;
+    pointer-events: none;
+    background-color: white;
+    padding: 2px 4px;
+}
+
+.branch-label-bg {
+    fill: white;
+    stroke: #dee2e6;
+    stroke-width: 1px;
+    rx: 4px;
+    ry: 4px;
+}
+
+/* Tooltip for Nodes */
+.tree-tooltip {
+    position: absolute;
+    background-color: rgba(0, 0, 0, 0.9);
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    pointer-events: none;
+    z-index: 1000;
+    max-width: 300px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.tree-tooltip .tooltip-title {
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    padding-bottom: 4px;
+}
+
+.tree-tooltip .tooltip-item {
+    margin: 4px 0;
+    display: flex;
+    justify-content: space-between;
+}
+
+.tree-tooltip .tooltip-label {
+    color: #adb5bd;
+    margin-right: 10px;
+}
+
+.tree-tooltip .tooltip-value {
+    font-weight: 600;
+    color: #fff;
+}
+
+/* Zoom Controls */
+.zoom-controls {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.zoom-btn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    background-color: white;
+    color: #495057;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.zoom-btn:hover {
+    background-color: #0d6efd;
+    color: white;
+}
+
+.zoom-btn:not(:last-child) {
+    border-bottom: 1px solid #dee2e6;
+}
+
+/* Legend */
+.tree-legend {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background-color: white;
+    border-radius: 8px;
+    padding: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    font-size: 13px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    margin: 6px 0;
+}
+
+.legend-circle {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    margin-right: 8px;
+    border: 2px solid;
+}
+
+.legend-circle.internal {
+    background-color: #e3f2fd;
+    border-color: #0d6efd;
+}
+
+.legend-circle.leaf {
+    background-color: #e8f5e9;
+    border-color: #28a745;
+}
+
+/* Collapsible Node Indicator */
+.collapse-indicator {
+    font-size: 16px;
+    font-weight: bold;
+    fill: white;
+    text-anchor: middle;
+    pointer-events: none;
+}
+
+/* Node Shadow Effect */
+.node-shadow {
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+/* Highlighted Path (for step mode) */
+.tree-link.highlighted {
+    stroke: #ffc107;
+    stroke-width: 4px;
+    stroke-opacity: 1;
+    animation: dashAnimation 1s linear infinite;
+}
+
+@keyframes dashAnimation {
+    to {
+        stroke-dashoffset: -20;
+    }
+}
+
+/* Node Group Transitions */
+.tree-node {
+    transition: opacity 0.3s ease;
+}
+
+.tree-node.hidden {
+    opacity: 0;
+}
+
+/* Minimap (Optional) */
+.tree-minimap {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    width: 150px;
+    height: 100px;
+    background-color: white;
+    border: 2px solid #dee2e6;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Loading Animation for Tree */
+@keyframes treeLoadAnimation {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.tree-loading {
+    animation: treeLoadAnimation 0.5s ease;
+}
+
+/* Information Gain Bar Chart (in tooltip or node) */
+.ig-bar {
+    fill: #0d6efd;
+    transition: fill 0.3s ease;
+}
+
+.ig-bar:hover {
+    fill: #0056b3;
+}
+
+.ig-axis text {
+    font-size: 11px;
+    fill: #495057;
+}
+
+.ig-axis path,
+.ig-axis line {
+    stroke: #dee2e6;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .node-text {
+        font-size: 12px;
+    }
+
+    .node-info {
+        font-size: 10px;
+    }
+
+    .branch-label {
+        font-size: 11px;
+    }
+
+    .tree-tooltip {
+        font-size: 12px;
+        max-width: 250px;
+    }
+
+    .zoom-controls {
+        top: 5px;
+        right: 5px;
+    }
+
+    .zoom-btn {
+        width: 35px;
+        height: 35px;
+        font-size: 16px;
+    }
+}
