@@ -327,12 +327,16 @@ class StepVisualizer {
             }
 
             // Create decision node
-            if (action === 'select_best_attribute') {
+            if (action === 'select_best_attribute' ||
+                action === 'select_best_attribute_continuous' ||
+                action === 'select_best_attribute_discrete') {
                 const newNode = {
-                    attribute: data.attribute,
+                    attribute: data.best_attribute || data.attribute,
                     is_leaf: false,
                     entropy: data.entropy || 0,
                     information_gain: data.information_gain || 0,
+                    gain_ratio: data.gain_ratio || 0,
+                    threshold: data.threshold,
                     sample_count: data.samples || 0,
                     depth: depth,
                     branches: {}
@@ -358,8 +362,10 @@ class StepVisualizer {
             }
 
             // Track branch creation
-            if (action === 'create_branch') {
-                pendingBranch = String(data.value);
+            if (action === 'create_branch' ||
+                action === 'create_branch_discrete' ||
+                action === 'create_branch_continuous') {
+                pendingBranch = String(data.value || data.branch_value || '');
             }
 
             // Create leaf node

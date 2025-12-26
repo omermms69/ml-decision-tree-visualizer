@@ -10,7 +10,7 @@ from backend.config import Config, allowed_file
 from backend.algorithms.id3 import ID3
 from backend.algorithms.c45 import C45
 from backend.models.step_tracker import StepTracker
-from backend.utils.data_processor import load_csv, validate_data, get_data_info, preprocess_data
+from backend.utils.data_processor import load_csv, validate_data, get_data_info, preprocess_data, detect_and_remove_id_columns
 from backend.utils.tree_serializer import serialize_tree, serialize_steps, calculate_tree_metrics
 
 app = Flask(__name__, static_folder='../frontend', static_url_path='')
@@ -112,6 +112,11 @@ def run_id3():
         validate_data(df, target_attribute)
         df = preprocess_data(df)
 
+        # ID sutunlarini otomatik cikar
+        df, removed_cols = detect_and_remove_id_columns(df, target_attribute)
+        if removed_cols:
+            print(f"ID columns removed: {removed_cols}", file=sys.stderr, flush=True)
+
         step_tracker = StepTracker()
         print(f"BEFORE FIT: step_tracker id = {id(step_tracker)}, steps = {len(step_tracker)}", file=sys.stderr, flush=True)
         id3 = ID3(max_depth=max_depth, min_samples_split=min_samples_split, step_tracker=step_tracker)
@@ -167,6 +172,11 @@ def run_c45():
         df = app.config['SESSIONS'][session_id]['data']
         validate_data(df, target_attribute)
         df = preprocess_data(df)
+
+        # ID sutunlarini otomatik cikar
+        df, removed_cols = detect_and_remove_id_columns(df, target_attribute)
+        if removed_cols:
+            print(f"ID columns removed: {removed_cols}", file=sys.stderr, flush=True)
 
         step_tracker = StepTracker()
         c45 = C45(max_depth=max_depth, min_samples_split=min_samples_split, step_tracker=step_tracker)

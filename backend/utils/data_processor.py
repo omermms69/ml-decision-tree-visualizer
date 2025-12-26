@@ -88,3 +88,38 @@ def preprocess_data(data):
         if data[col].dtype == 'object':
             data[col] = data[col].str.strip()
     return data
+
+
+def detect_and_remove_id_columns(data, target_attribute):
+    """
+    ID benzeri sutunlari otomatik algilayip cikarir.
+    Bir sutun ID'dir eger:
+    - Tum degerleri benzersiz ise (unique count == row count)
+    - Ve numerik ise
+    - Ve target attribute degilse
+    """
+    columns_to_keep = []
+    id_columns = []
+
+    for col in data.columns:
+        # Target attribute'u her zaman tut
+        if col == target_attribute:
+            columns_to_keep.append(col)
+            continue
+
+        # Benzersiz deger sayisi satir sayisina esitse ve numerik ise ID olabilir
+        unique_ratio = data[col].nunique() / len(data)
+        is_numeric = pd.api.types.is_numeric_dtype(data[col])
+
+        # %90'dan fazla benzersiz deger varsa ve numerik ise ID kabul et
+        if unique_ratio >= 0.9 and is_numeric:
+            id_columns.append(col)
+        else:
+            columns_to_keep.append(col)
+
+    # ID sutunlari varsa uyar ve cikar
+    if id_columns:
+        print(f"INFO: ID-like columns detected and removed: {id_columns}")
+        data = data[columns_to_keep]
+
+    return data, id_columns

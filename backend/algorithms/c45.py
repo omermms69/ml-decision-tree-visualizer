@@ -160,6 +160,7 @@ class C45:
                 'depth': depth,
                 'gain_ratios': {k: round(v, 4) for k, v in gain_ratios.items()},
                 'thresholds': {k: round(v, 4) for k, v in thresholds.items()},
+                'entropy': round(calculate_entropy(data[self.target_attribute]), 4),
                 'samples': node.sample_count
             }
         )
@@ -177,9 +178,10 @@ class C45:
                 description=f'{parent_description} -> Selected: "{best_attribute}" <= {node.threshold:.4f} (GR: {node.gain_ratio:.4f})',
                 data={
                     'depth': depth,
-                    'attribute': best_attribute,
+                    'best_attribute': best_attribute,
                     'threshold': node.threshold,
                     'gain_ratio': node.gain_ratio,
+                    'gain_ratios': {k: round(v, 4) for k, v in gain_ratios.items()},
                     'samples': node.sample_count,
                     'type': 'continuous'
                 }
@@ -190,8 +192,9 @@ class C45:
                 description=f'{parent_description} -> Selected: "{best_attribute}" (GR: {node.gain_ratio:.4f})',
                 data={
                     'depth': depth,
-                    'attribute': best_attribute,
+                    'best_attribute': best_attribute,
                     'gain_ratio': node.gain_ratio,
+                    'gain_ratios': {k: round(v, 4) for k, v in gain_ratios.items()},
                     'samples': node.sample_count,
                     'type': 'discrete'
                 }

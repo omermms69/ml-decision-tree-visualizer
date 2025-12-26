@@ -89,9 +89,25 @@ class TreeVisualizer {
             .attr('width', containerWidth)
             .attr('height', containerHeight);
 
-        // Create main group for zoom/pan
+        // Calculate tree bounds for proper centering
+        const nodes = this.root.descendants();
+        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        nodes.forEach(d => {
+            if (d.x < minX) minX = d.x;
+            if (d.x > maxX) maxX = d.x;
+            if (d.y < minY) minY = d.y;
+            if (d.y > maxY) maxY = d.y;
+        });
+
+        // Calculate offsets to center the tree
+        const treeWidth = maxY - minY;
+        const treeHeight = maxX - minX;
+        const offsetX = (containerWidth - treeWidth) / 2 - minY;
+        const offsetY = (containerHeight - treeHeight) / 2 - minX;
+
+        // Create main group for zoom/pan with centered transform
         this.svg = svg.append('g')
-            .attr('transform', `translate(${this.margin.left + 100},${this.margin.top + 50})`);
+            .attr('transform', `translate(${offsetX},${offsetY})`);
 
         // Add zoom behavior to SVG
         const zoom = d3.zoom()

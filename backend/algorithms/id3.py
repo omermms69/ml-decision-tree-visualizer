@@ -169,7 +169,8 @@ class ID3:
             description=f'Depth {depth}: Information Gain calculated',
             data={
                 'depth': depth,
-                'gains': {k: round(v, 4) for k, v in gains.items()},
+                'information_gains': {k: round(v, 4) for k, v in gains.items()},
+                'entropy': round(calculate_entropy(data[self.target_attribute]), 4),
                 'samples': node.sample_count
             }
         )
@@ -184,8 +185,9 @@ class ID3:
             description=f'{parent_description} -> Selected: "{best_attribute}" (IG: {node.information_gain:.4f})',
             data={
                 'depth': depth,
-                'attribute': best_attribute,
+                'best_attribute': best_attribute,
                 'information_gain': node.information_gain,
+                'information_gains': {k: round(v, 4) for k, v in gains.items()},
                 'samples': node.sample_count
             }
         )
